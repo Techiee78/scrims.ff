@@ -8,6 +8,7 @@ import JoinDialog from '@/components/tournaments/JoinDialog';
 import PullToRefresh from '@/components/common/PullToRefresh';
 import StateScreen from '@/components/states/StateScreen';
 import { getTimeStatus } from '@/lib/tournamentTime';
+import CrystalGlassHero from '@/components/layout/CrystalGlassHero';
 
 const FILTERS = [...ALL_MODES, ...MATCH_MODES];
 const PAGE_SIZE = 8;
@@ -46,9 +47,8 @@ export default function Tournaments() {
   return (
     <PullToRefresh onRefresh={reload}>
     <div className="space-y-5">
-      <div className="px-1 pt-4">
-        <h1 className="font-display text-2xl font-semibold">Tournaments</h1>
-        <p className="text-sm text-muted-foreground">Pick a room, book your slot, drop in.</p>
+      <div className="pt-2">
+        <CrystalGlassHero />
       </div>
 
       <div className="glass-soft flex items-center gap-2 rounded-full px-3.5 py-2.5">
