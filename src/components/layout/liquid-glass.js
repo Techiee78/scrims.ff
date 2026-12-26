@@ -1106,7 +1106,7 @@ void main() {
     const s = document.createElement('style'); s.id = STYLE_ID;
     s.textContent = `.lg-ghost { opacity: 0 !important; pointer-events: none !important; }
 .lg-ghost a[href] { pointer-events: auto !important; }
-.lg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block; }
+.lg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: block; }
 .lg-frost { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; will-change: transform; }`;
     document.head.appendChild(s);
   }
@@ -1511,9 +1511,4 @@ void main() {
 
   const LiquidGlass = { attach, LOOKS, get ready() { return ready; }, get instances() { return [...instances]; } };
   if (typeof window !== 'undefined') window.LiquidGlass = LiquidGlass;
-  if (typeof module === 'object' && module.exports) module.exports = LiquidGlass;
 })();
-
-
-// Explicit ES-module export for Vite/React consumers.
-export default window.LiquidGlass;
