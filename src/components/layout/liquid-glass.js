@@ -1106,7 +1106,7 @@ void main() {
     const s = document.createElement('style'); s.id = STYLE_ID;
     s.textContent = `.lg-ghost { opacity: 0 !important; pointer-events: none !important; }
 .lg-ghost a[href] { pointer-events: auto !important; }
-.lg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: block; }
+.lg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block; }
 .lg-frost { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; will-change: transform; }`;
     document.head.appendChild(s);
   }
