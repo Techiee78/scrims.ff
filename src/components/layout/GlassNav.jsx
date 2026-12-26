@@ -47,9 +47,9 @@ export default function GlassNav() {
       style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 1rem)' }}
     >
       <div
-        className="glass mx-auto flex w-full max-w-md items-center gap-0.5 rounded-[28px] p-1 md:max-w-2xl"
+        className="glass liquid-frost mx-auto flex w-full max-w-md items-center gap-0.5 rounded-[28px] p-1 md:max-w-2xl"
         style={{
-          '--side': '72px',
+          '--side': '120px',
           transform: `scale(${compact ? 0.93 : 1})`,
           transformOrigin: 'bottom center',
           transition: 'transform 500ms cubic-bezier(0.22, 1, 0.36, 1)',
