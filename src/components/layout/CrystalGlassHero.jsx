@@ -13,9 +13,9 @@ export default function CrystalGlassHero() {
         if (cancelled || !heroRef.current) return null;
         return api.attach(heroRef.current, {
           look: 'crystal',
-          mode: 'drag',
-          size: 96,
-          at: [0.86, 0.48],
+          mode: 'demo',
+          size: 116,
+          at: [0.82, 0.5],
           dot: true,
         });
       })
