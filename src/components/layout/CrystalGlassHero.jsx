@@ -1,43 +1,38 @@
 import { useEffect, useRef } from 'react';
-import LiquidGlass from './liquid-glass.js';
 
 export default function CrystalGlassHero() {
   const heroRef = useRef(null);
 
   useEffect(() => {
-    const hero = heroRef.current;
-    if (!hero) return undefined;
+    let glass;
+    let gone = false;
 
-    let cancelled = false;
-    let instance;
-
-    Promise.resolve(LiquidGlass.ready)
-      .then(() => LiquidGlass.attach(hero, {
-        look: 'crystal',
-        mode: 'drag',
-        size: 136,
-        at: [0.82, 0.5],
-        dot: true,
-      }))
-      .then((glass) => {
-        if (cancelled) {
-          glass.destroy();
-          return;
-        }
-        instance = glass;
-        hero.dataset.crystalStatus = glass.fallback ? 'fallback' : 'webgl';
-        if (glass.fallback) {
-          console.warn('[Scrims.ff] Crystal glass engine is using its CSS fallback.');
+    import('./liquid-glass.js')
+      .then(() => {
+        if (gone || !heroRef.current) return undefined;
+        return window.LiquidGlass.attach(heroRef.current, {
+          look: 'crystal',
+          mode: 'drag',
+          size: 136,
+          at: [0.82, 0.5],
+        });
+      })
+      .then((instance) => {
+        if (!instance) return;
+        if (gone) instance.destroy();
+        else {
+          glass = instance;
+          heroRef.current?.setAttribute('data-crystal-status', instance.fallback ? 'fallback' : 'webgl');
         }
       })
       .catch((error) => {
-        hero.dataset.crystalStatus = 'error';
-        console.error('[Scrims.ff] Crystal glass initialization failed:', error);
+        heroRef.current?.setAttribute('data-crystal-status', 'error');
+        console.error('[Scrims.ff] Crystal glass failed:', error);
       });
 
     return () => {
-      cancelled = true;
-      instance?.destroy();
+      gone = true;
+      glass?.destroy();
     };
   }, []);
 
