@@ -168,11 +168,6 @@
       linear-gradient(135deg, rgba(255,255,255,.045), rgba(8,15,28,.12));
   }
 
-  .scrims-crystal-hero h1,
-  .scrims-crystal-hero p {
-    position: relative;
-    z-index: 2;
-  }
 
   @media (prefers-reduced-motion: reduce) {
     .scrims-crystal-hero { scroll-behavior: auto; }
