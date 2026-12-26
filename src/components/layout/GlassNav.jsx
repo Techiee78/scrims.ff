@@ -12,16 +12,6 @@ const items = [
 
 const STEP = 8;
 
-const glassStyle = {
-  background:
-    'radial-gradient(120% 100% at 0% 0%, rgba(255,255,255,.16), transparent 48%), linear-gradient(135deg, rgba(255,255,255,.09), rgba(10,18,31,.28) 58%, rgba(36,214,232,.09)), rgba(9,16,29,.28)',
-  backdropFilter: 'blur(30px) saturate(205%) contrast(1.08)',
-  WebkitBackdropFilter: 'blur(30px) saturate(205%) contrast(1.08)',
-  border: '1px solid rgba(255, 255, 255, 0.2)',
-  boxShadow:
-    '0 12px 38px rgba(2,6,18,.34), inset 0 1.2px 0 rgba(255,255,255,.24), inset 0 -1px 0 rgba(255,255,255,.06)',
-};
-
 export default function GlassNav() {
   const [compact, setCompact] = useState(false);
   const lastY = useRef(0);
@@ -57,9 +47,9 @@ export default function GlassNav() {
       style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 1rem)' }}
     >
       <div
-        className="mx-auto flex w-full max-w-md items-center gap-0.5 rounded-[28px] p-1 md:max-w-2xl"
+        className="glass mx-auto flex w-full max-w-md items-center gap-0.5 rounded-[28px] p-1 md:max-w-2xl"
         style={{
-          ...glassStyle,
+          '--side': '72px',
           transform: `scale(${compact ? 0.93 : 1})`,
           transformOrigin: 'bottom center',
           transition: 'transform 500ms cubic-bezier(0.22, 1, 0.36, 1)',
