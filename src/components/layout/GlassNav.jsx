@@ -14,11 +14,12 @@ const STEP = 8;
 
 const glassStyle = {
   background:
-    'linear-gradient(135deg, hsl(var(--primary) / 0.16), rgba(17, 27, 38, 0.44) 55%, hsl(var(--accent) / 0.13)), rgba(19, 31, 43, 0.3)',
-  backdropFilter: 'blur(22px) saturate(190%)',
-  WebkitBackdropFilter: 'blur(22px) saturate(190%)',
-  border: '1px solid rgba(255, 255, 255, 0.14)',
-  boxShadow: '0 8px 32px rgba(3, 2, 12, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1)',
+    'radial-gradient(120% 100% at 0% 0%, rgba(255,255,255,.16), transparent 48%), linear-gradient(135deg, rgba(255,255,255,.09), rgba(10,18,31,.28) 58%, rgba(36,214,232,.09)), rgba(9,16,29,.28)',
+  backdropFilter: 'blur(30px) saturate(205%) contrast(1.08)',
+  WebkitBackdropFilter: 'blur(30px) saturate(205%) contrast(1.08)',
+  border: '1px solid rgba(255, 255, 255, 0.2)',
+  boxShadow:
+    '0 12px 38px rgba(2,6,18,.34), inset 0 1.2px 0 rgba(255,255,255,.24), inset 0 -1px 0 rgba(255,255,255,.06)',
 };
 
 export default function GlassNav() {
@@ -75,8 +76,6 @@ export default function GlassNav() {
               if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
                 return;
               }
-              // Tabs restore the screen they were left on; re-tapping the active
-              // tab goes back to that tab's first screen.
               event.preventDefault();
               memory.onTabClick(to, activeRoot === to);
             }}
