@@ -1513,3 +1513,7 @@ void main() {
   if (typeof window !== 'undefined') window.LiquidGlass = LiquidGlass;
   if (typeof module === 'object' && module.exports) module.exports = LiquidGlass;
 })();
+
+
+// Explicit ES-module export for Vite/React consumers.
+export default window.LiquidGlass;
