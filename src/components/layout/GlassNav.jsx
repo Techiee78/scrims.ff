@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { House, Trophy, Swords, Wallet } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import LiquidGlassSurface from '@/components/ui/LiquidGlassSurface';
 import { tabRootOf, useTabMemory } from './TabMemory';
 
 const items = [
@@ -43,12 +44,13 @@ export default function GlassNav() {
   return (
     <nav aria-label="Main navigation" className="fixed inset-x-0 bottom-0 z-40 px-3 sm:px-4"
       style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 0.75rem)' }}>
-      <div className="glass-strong app-nav-surface mx-auto flex w-full max-w-md items-center gap-0.5 md:max-w-2xl"
+      <LiquidGlassSurface variant="hero" className="app-nav-surface mx-auto w-full max-w-md items-center gap-0.5 md:max-w-2xl"
         style={{
           transform: `scale(${compact ? 0.96 : 1})`,
           transformOrigin: 'bottom center',
           transition: 'transform 500ms cubic-bezier(0.22, 1, 0.36, 1)',
           willChange: 'transform',
+          display: 'flex',
         }}>
         {items.map(({ to, label, icon: Icon, end }) => (
           <NavLink key={to} to={to} end={end}
@@ -69,7 +71,7 @@ export default function GlassNav() {
             )}
           </NavLink>
         ))}
-      </div>
+      </LiquidGlassSurface>
     </nav>
   );
 }
