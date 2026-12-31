@@ -3,6 +3,7 @@ import { ArrowRight, CalendarDays, Coins, Gamepad2, Swords, Trophy, Users } from
 import useTournamentData from '@/hooks/useTournamentData';
 import TournamentCard from '@/components/tournaments/TournamentCard';
 import StateScreen from '@/components/states/StateScreen';
+import LiquidGlassSurface from '@/components/ui/LiquidGlassSurface';
 import { getTimeStatus } from '@/lib/tournamentTime';
 
 export default function Home() {
@@ -14,10 +15,10 @@ export default function Home() {
     .sort((a, b) => new Date(a.match_time || 0) - new Date(b.match_time || 0));
   const joined = new Set(registrations.map((row) => row.tournament_id));
   const featured = upcoming[0];
-  
+
   return (
     <div className="space-y-6">
-      <section className="glass-strong relative overflow-hidden rounded-[30px] p-5 sm:p-6">
+      <LiquidGlassSurface variant="hero" className="relative w-full rounded-[30px] p-5 sm:p-6" style={{ overflow: 'hidden' }}>
         <div aria-hidden className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full bg-primary/20 blur-[70px]" />
         <div className="relative">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Scrims.ff arena</p>
@@ -34,17 +35,21 @@ export default function Home() {
         <div aria-hidden className="pointer-events-none absolute bottom-4 right-4 rotate-[-12deg] text-primary/20">
           <Gamepad2 className="h-24 w-24" strokeWidth={1.1} />
         </div>
-      </section>
+      </LiquidGlassSurface>
 
       <section className="grid grid-cols-2 gap-3">
-        <Link to="/my-matches" className="glass-soft flex items-center gap-3 rounded-[22px] p-3.5 transition-transform active:scale-[0.98]">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-primary/12 text-primary"><Swords className="h-5 w-5" /></span>
-          <span className="min-w-0"><span className="block text-xs text-muted-foreground">Your bookings</span><span className="font-display text-lg font-semibold">{registrations.length} matches</span></span>
-        </Link>
-        <Link to="/wallet" className="glass-soft flex items-center gap-3 rounded-[22px] p-3.5 transition-transform active:scale-[0.98]">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-accent/10 text-accent"><Coins className="h-5 w-5" /></span>
-          <span className="min-w-0"><span className="block text-xs text-muted-foreground">Your coins</span><span className="font-display text-lg font-semibold">Open wallet</span></span>
-        </Link>
+        <LiquidGlassSurface variant="soft" className="rounded-[22px]" style={{ overflow: 'hidden' }}>
+          <Link to="/my-matches" className="flex items-center gap-3 p-3.5 transition-transform active:scale-[0.98]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-primary/12 text-primary"><Swords className="h-5 w-5" /></span>
+            <span className="min-w-0"><span className="block text-xs text-muted-foreground">Your bookings</span><span className="font-display text-lg font-semibold">{registrations.length} matches</span></span>
+          </Link>
+        </LiquidGlassSurface>
+        <LiquidGlassSurface variant="soft" className="rounded-[22px]" style={{ overflow: 'hidden' }}>
+          <Link to="/wallet" className="flex items-center gap-3 p-3.5 transition-transform active:scale-[0.98]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-accent/10 text-accent"><Coins className="h-5 w-5" /></span>
+            <span className="min-w-0"><span className="block text-xs text-muted-foreground">Your coins</span><span className="font-display text-lg font-semibold">Open wallet</span></span>
+          </Link>
+        </LiquidGlassSurface>
       </section>
 
       <section className="space-y-3">
@@ -66,22 +71,22 @@ export default function Home() {
           />
         )}
         {!loading && !error && !featured && (
-          <div className="glass rounded-[26px] p-5 text-center">
+          <LiquidGlassSurface variant="standard" className="rounded-[26px] p-5 text-center">
             <CalendarDays className="mx-auto h-6 w-6 text-muted-foreground" />
             <p className="mt-2 font-display font-semibold">No upcoming rooms yet</p>
             <p className="mt-1 text-sm text-muted-foreground">New tournaments will appear here.</p>
-          </div>
+          </LiquidGlassSurface>
         )}
       </section>
 
-      <section className="glass-soft flex items-center gap-3 rounded-[24px] p-4">
+      <LiquidGlassSurface variant="soft" className="flex items-center gap-3 rounded-[24px] p-4">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary"><Users className="h-5 w-5" /></span>
         <div className="min-w-0 flex-1">
           <p className="font-display text-sm font-semibold">Your next win starts here</p>
           <p className="text-xs text-muted-foreground">Browse Full Map and CS rooms to find your squad.</p>
         </div>
         <Trophy className="h-5 w-5 shrink-0 text-primary/70" />
-      </section>
+      </LiquidGlassSurface>
     </div>
   );
 }
