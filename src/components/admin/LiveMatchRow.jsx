@@ -7,9 +7,9 @@ export default function LiveMatchRow({ tournament }) {
   const total = tournament.total_slots || 0;
 
   return (
-    <div className="glass-soft rounded-2xl px-4 py-3">
+    <div className="glass rounded-2xl border border-white/10 px-4 py-4 transition-colors">
       <div className="flex items-start justify-between gap-3">
-        <p className="min-w-0 truncate text-sm font-semibold">{tournament.title}</p>
+        <p className="type-body min-w-0 truncate font-semibold">{tournament.title}</p>
         <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-destructive/15 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-destructive">
           <span className="relative flex h-1.5 w-1.5">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-destructive opacity-75" />

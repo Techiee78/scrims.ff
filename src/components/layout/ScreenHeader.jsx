@@ -47,19 +47,19 @@ export default function ScreenHeader({
           type="button"
           onClick={goBack}
           aria-label="Go back"
-          className="glass-soft flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground transition-opacity active:opacity-70"
+          className="glass-soft flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/10 text-foreground transition-all hover:border-white/20 active:scale-95 active:opacity-70"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
       )}
       {Icon && (
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/20 text-primary">
+        <span className="glass-soft flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-white/10 text-primary">
           <Icon className="h-4 w-4" />
         </span>
       )}
       <div className="min-w-0 flex-1">
         {title && (
-          <h1 className="truncate font-display text-lg font-semibold leading-tight">{title}</h1>
+          <h1 className="type-h2 truncate font-display font-semibold leading-tight">{title}</h1>
         )}
         {subtitle && <p className="truncate text-sm text-muted-foreground">{subtitle}</p>}
       </div>
