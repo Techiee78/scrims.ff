@@ -1,9 +1,0 @@
-{
-  "type": "supabase",
-  "scopes": [
-    "projects:read",
-    "database:write",
-    "edge_functions:write",
-    "secrets:write"
-  ]
-}
