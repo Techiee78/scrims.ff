@@ -42,19 +42,19 @@ export default function AdminLayout() {
   }
 
   return (
-    <div className="min-h-[100dvh] pb-16" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 4rem)' }}>
+    <div className="app-ambient-base min-h-[100dvh] pb-16" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 4rem)' }}>
       <header
-        className="sticky top-0 z-30 border-b border-white/10 bg-background/80 backdrop-blur-xl"
+        className="glass-strong sticky top-0 z-30 border-b border-white/10"
         style={{ paddingTop: 'env(safe-area-inset-top)' }}
       >
-        <div className="mx-auto max-w-5xl px-4 py-3">
+        <div className="mx-auto max-w-6xl px-4 py-4 md:px-6">
           <ScreenHeader
             icon={Trophy}
             title="Scrims.ff Admin"
             subtitle="Tournament control"
           />
         </div>
-        <nav className="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-4 pb-2 no-scrollbar">
+        <nav className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 pb-3 no-scrollbar md:px-6">
           {items.map(({ to, label, icon: Icon, end }) => (
             <NavLink
               key={to}
@@ -62,7 +62,7 @@ export default function AdminLayout() {
               end={end}
               className={({ isActive }) =>
                 cn(
-                  'flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors',
+                  'flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-xs font-semibold transition-all',
                   isActive
                     ? 'bg-primary text-primary-foreground'
                     : 'glass-soft text-muted-foreground hover:text-foreground'
@@ -75,7 +75,7 @@ export default function AdminLayout() {
           ))}
         </nav>
       </header>
-      <main className="mx-auto max-w-5xl px-4 py-5">
+      <main className="mx-auto max-w-6xl px-4 py-6 md:px-6 md:py-8">
         <Outlet />
       </main>
     </div>
