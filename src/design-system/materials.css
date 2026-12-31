@@ -1,0 +1,128 @@
+/* Scrims.ff — Crystal Liquid Glass material engine.
+   Semantic classes stay compatible with existing .glass consumers. */
+
+@layer components {
+  .glass,
+  .glass-soft,
+  .glass-strong {
+    position: relative;
+    isolation: isolate;
+    border: 1px solid var(--glass-edge, rgba(235, 248, 255, 0.19));
+    background-color: var(--glass-base, rgba(10, 18, 31, 0.34));
+    background-image:
+      linear-gradient(118deg,
+        rgba(255, 255, 255, var(--glass-top-glint, 0.14)) 0%,
+        rgba(255, 255, 255, 0.025) 23%,
+        transparent 48%),
+      radial-gradient(115% 90% at 0% 0%,
+        rgba(255, 255, 255, var(--glass-corner-glint, 0.13)),
+        transparent 52%),
+      radial-gradient(95% 85% at 100% 100%,
+        hsl(var(--accent) / var(--glass-tint, 0.10)),
+        transparent 58%),
+      linear-gradient(145deg,
+        rgba(255, 255, 255, 0.055),
+        rgba(11, 19, 32, 0.22) 52%,
+        hsl(var(--primary) / 0.055));
+    -webkit-backdrop-filter:
+      blur(var(--glass-blur, 26px))
+      saturate(var(--glass-saturation, 185%))
+      contrast(var(--glass-contrast, 1.07));
+    backdrop-filter:
+      blur(var(--glass-blur, 26px))
+      saturate(var(--glass-saturation, 185%))
+      contrast(var(--glass-contrast, 1.07));
+    box-shadow:
+      0 14px 38px rgba(2, 6, 18, var(--glass-shadow, 0.30)),
+      inset 0 1.25px 0 rgba(255, 255, 255, var(--glass-inner-light, 0.23)),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.055),
+      inset 1px 0 0 rgba(255, 255, 255, 0.065);
+  }
+
+  /* Crystal Soft — supporting surfaces and compact cards. */
+  .glass-soft {
+    --glass-blur: 18px;
+    --glass-saturation: 165%;
+    --glass-contrast: 1.04;
+    --glass-base: rgba(13, 21, 35, 0.27);
+    --glass-edge: rgba(235, 248, 255, 0.14);
+    --glass-top-glint: 0.09;
+    --glass-corner-glint: 0.09;
+    --glass-tint: 0.065;
+    --glass-shadow: 0.20;
+    --glass-inner-light: 0.15;
+    box-shadow:
+      0 8px 24px rgba(2, 6, 18, 0.20),
+      inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+
+  /* Crystal Standard — default panels and tournament cards. */
+  .glass {
+    --glass-blur: 26px;
+    --glass-saturation: 185%;
+    --glass-contrast: 1.07;
+    --glass-base: rgba(10, 18, 31, 0.34);
+    --glass-edge: rgba(235, 248, 255, 0.19);
+    --glass-top-glint: 0.14;
+    --glass-corner-glint: 0.13;
+    --glass-tint: 0.10;
+    --glass-shadow: 0.30;
+    --glass-inner-light: 0.23;
+  }
+
+  /* Crystal Hero — navigation, featured panels and important dialogs. */
+  .glass-strong {
+    --glass-blur: 32px;
+    --glass-saturation: 205%;
+    --glass-contrast: 1.10;
+    --glass-base: rgba(8, 15, 28, 0.46);
+    --glass-edge: rgba(240, 251, 255, 0.24);
+    --glass-top-glint: 0.19;
+    --glass-corner-glint: 0.17;
+    --glass-tint: 0.145;
+    --glass-shadow: 0.37;
+    --glass-inner-light: 0.28;
+    box-shadow:
+      0 18px 46px rgba(2, 6, 18, 0.36),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.28),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.075),
+      inset 1px 0 0 rgba(255, 255, 255, 0.08);
+  }
+
+  /* Keep surfaces readable where backdrop-filter is unavailable. */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass,
+    .glass-soft,
+    .glass-strong {
+      background-color: rgba(12, 20, 34, 0.94);
+      background-image: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.09),
+        rgba(12, 20, 34, 0.94) 55%,
+        hsl(var(--primary) / 0.06)
+      );
+    }
+  }
+
+  @media (max-width: 640px) {
+    .glass {
+      --glass-blur: 22px;
+    }
+
+    .glass-strong {
+      --glass-blur: 26px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .glass,
+    .glass-soft,
+    .glass-strong {
+      transition:
+        background-color 220ms ease,
+        border-color 220ms ease,
+        box-shadow 220ms ease,
+        backdrop-filter 220ms ease;
+    }
+  }
+}
