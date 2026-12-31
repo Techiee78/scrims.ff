@@ -17,8 +17,7 @@ import ResetPassword from './pages/ResetPassword';
 import AdminLayout from '@/components/admin/AdminLayout';
 import StateScreen from '@/components/states/StateScreen';
 
-// Every screen except the first and the sign-in flow is split into its own
-// chunk, so the phone only downloads what it is about to show.
+const Home = lazy(() => import('./pages/Home'));
 const Tournaments = lazy(() => import('./pages/Tournaments'));
 const MyMatches = lazy(() => import('./pages/MyMatches'));
 const MatchDetail = lazy(() => import('./pages/MatchDetail'));
@@ -41,18 +40,14 @@ const RouteFallback = () => (
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError } = useAuth();
 
-  // Show loading spinner while checking app public settings or auth
   if (isLoadingPublicSettings || isLoadingAuth) {
     return (
       <div className="fixed inset-0 flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div>
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-slate-200 border-t-slate-800" />
       </div>
     );
   }
 
-  // Handle authentication errors (Supabase flow doesn't emit
-  // user_not_registered). Never render nothing here — a silent redirect used
-  // to leave a blank screen; show the failure with a way out instead.
   if (authError) {
     return (
       <div className="flex min-h-[100dvh] items-center justify-center px-4">
@@ -69,43 +64,40 @@ const AuthenticatedApp = () => {
     );
   }
 
-  // Render the main app
   return (
     <Suspense fallback={<RouteFallback />}>
-    <Routes>
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
-      <Route path="/forgot-password" element={<ForgotPassword />} />
-      <Route path="/reset-password" element={<ResetPassword />} />
-      <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
-        <Route path="/payment-return" element={<PaymentReturn />} />
-        <Route element={<AppShell />}>
-          <Route path="/" element={<Navigate to="/tournaments" replace />} />
-          <Route path="/tournaments" element={<Tournaments />} />
-          <Route path="/match/:id" element={<MatchDetail />} />
-          <Route path="/my-matches" element={<MyMatches />} />
-          <Route path="/wallet" element={<WalletPage />} />
-          <Route path="/profile" element={<Profile />} />
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
+        <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
+          <Route path="/payment-return" element={<PaymentReturn />} />
+          <Route element={<AppShell />}>
+            <Route path="/" element={<Home />} />
+            <Route path="/tournaments" element={<Tournaments />} />
+            <Route path="/match/:id" element={<MatchDetail />} />
+            <Route path="/my-matches" element={<MyMatches />} />
+            <Route path="/wallet" element={<WalletPage />} />
+            <Route path="/profile" element={<Profile />} />
+          </Route>
+          <Route element={<AdminLayout />}>
+            <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="/admin/tournaments" element={<AdminTournaments />} />
+            <Route path="/admin/requests" element={<AdminRequests />} />
+            <Route path="/admin/withdrawals" element={<AdminWithdrawals />} />
+            <Route path="/admin/users" element={<AdminUsers />} />
+            <Route path="/admin/security" element={<AdminSecurity />} />
+            <Route path="/admin/results" element={<MatchResults />} />
+          </Route>
         </Route>
-        <Route element={<AdminLayout />}>
-          <Route path="/admin" element={<AdminDashboard />} />
-          <Route path="/admin/tournaments" element={<AdminTournaments />} />
-          <Route path="/admin/requests" element={<AdminRequests />} />
-          <Route path="/admin/withdrawals" element={<AdminWithdrawals />} />
-          <Route path="/admin/users" element={<AdminUsers />} />
-          <Route path="/admin/security" element={<AdminSecurity />} />
-          <Route path="/admin/results" element={<MatchResults />} />
-        </Route>
-      </Route>
-      <Route path="*" element={<PageNotFound />} />
-    </Routes>
+        <Route path="*" element={<PageNotFound />} />
+      </Routes>
     </Suspense>
   );
 };
 
-
 function App() {
-
   return (
     <AuthProvider>
       <QueryClientProvider client={queryClientInstance}>
@@ -116,7 +108,7 @@ function App() {
         <Toaster />
       </QueryClientProvider>
     </AuthProvider>
-  )
+  );
 }
 
-export default App
+export default App;
