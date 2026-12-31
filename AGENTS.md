@@ -1,34 +1,30 @@
 # AGENTS.md
 
-## Project Context
+## Project context
 
-This is a Base44 app repository. Treat it as user-owned application code, keep changes focused on the user's request, and preserve existing project conventions.
+Scrims.ff is a Free Fire tournaments app: Vite + React frontend (`src/`),
+Supabase backend (Postgres/Auth + Edge Functions in `supabase/functions/`,
+schema in `supabase/migrations/`). There is no other backend service.
 
-Start with `README.md` for local setup, environment variables, and publish workflow.
+Start with `README.md` for local setup and environment variables.
 
-## Base44 References
+## Working notes
 
-- CLI overview: https://docs.base44.com/developers/references/cli/get-started/overview.md
-- Agent skills: https://docs.base44.com/developers/backend/overview/skills.md
-
-If your agent supports Agent Skills, install or update Base44 skills before Base44-specific work:
-
-```bash
-npx skills add base44/skills
-```
-
-## Key Files
-
-- `src/`: frontend application source.
-- `src/api/base44Client.js`: frontend Base44 SDK client.
-- `vite.config.js`: Vite config and Base44 Vite plugin setup.
-- `.env.local`: local-only environment values; never commit secrets.
-
-## Working Notes
-
-- Use `base44 dev` as the default local development command when you need the local Base44 backend. It can run the backend and frontend together.
-- When docs or code mention the frontend being started automatically, that usually means the Base44 project config includes `site.serveCommand`, for example `"serveCommand": "npm run dev"` in `base44/config.jsonc`.
-- Use `npm run dev` only for frontend-only work against the hosted Base44 backend.
-- Prefer the existing Base44 CLI workflow over adding new npm scripts for Base44-specific tasks.
-- Reuse the existing SDK client and Vite plugin patterns before adding new Base44 integration paths.
-- Run the relevant checks from `package.json` before finishing code changes.
+- Run the frontend with `npm run dev` (Vite). Config comes from
+  `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` when set, else from the
+  deployed `getSupabaseConfig` Edge Function — see `src/lib/supabaseClient.js`.
+- Frontend calls go through `src/lib/callFunction.js` (Supabase Edge
+  Functions) and `src/hooks/useTournamentData.js`. Auth is Supabase Auth
+  (`src/lib/AuthContext.jsx`); admin two-factor is native Supabase TOTP
+  (`src/components/admin/AdminMfaCard.jsx`).
+- UI materials: clear-crystal Liquid Glass in `src/design-system/`
+  (`.glass`, `.glass-soft`, `.glass-strong`, `.crystal-btn`). The Home hero
+  crystal tile is `src/components/glass/GlassHero.jsx` over the vendored
+  `liquid-glass.js` engine — its look numbers are measured; do not re-tune.
+  Marked hero layers (`data-glass-layer`) must not use blur/drop-shadow
+  filters, pseudo-element overlays, or rotations, or the tile falls back to
+  a frosted tile (the engine logs why in the console).
+- `.env.local` holds local-only values; never commit secrets. The anon key
+  is public (RLS-protected); the service-role key stays server-side only.
+- Run the checks from `package.json` (`npm run build`, `npm run lint`)
+  before finishing code changes.

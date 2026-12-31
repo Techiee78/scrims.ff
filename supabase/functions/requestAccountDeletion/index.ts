@@ -2,8 +2,7 @@ import { getUserFromRequest, serviceClient } from '../_shared/supabase.ts';
 import { checkUserRateLimit } from '../_shared/rateLimit.ts';
 
 // Records the player's account-deletion request for the organizers to action.
-// (The old version emailed admins through Base44's email integration; an
-// independent app has no mail provider wired in, so the request is stored.)
+// No mail provider is wired in, so the request is stored for the admins.
 export default async function handler(req: Request): Promise<Response> {
   try {
     const user = await getUserFromRequest(req);

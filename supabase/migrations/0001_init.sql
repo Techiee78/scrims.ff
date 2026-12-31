@@ -1,5 +1,5 @@
 -- ============================================================
--- Scrims.ff — Supabase schema (data only; auth stays on Base44)
+-- Scrims.ff — Supabase schema (data only; auth is Supabase Auth)
 -- Run once in Supabase SQL Editor (Dashboard > SQL Editor).
 -- All app access is via backend functions using the service_role
 -- key, so RLS is enabled with NO policies (anon denied).
