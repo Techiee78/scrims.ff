@@ -2,10 +2,11 @@
    Semantic classes (.glass, .glass-soft, .glass-strong) stay compatible with
    existing consumers. Crystal, not frost veil: the centre stays clear so the
    page behind reads through, and the look is carried by a bright rim, a
-   specular glint at the top edge and colour pushed to the corners.
-   The true refracting crystal tile lives on the Home hero (WebGL, see
-   src/components/glass/GlassHero.jsx); these classes are its CSS counterpart
-   for live UI (cards, nav, inputs) that WebGL cannot redraw. */
+   specular glint at the top edge and colour pushed to the corners — the same
+   read as the WebGL crystal tile on the Home hero (src/components/glass/).
+   CSS cannot refract live UI the way that tile does; these classes are its
+   counterpart for cards, nav, inputs, buttons and dialogs: near-zero blur,
+   transparent centre, rim band + edge light doing the crystal work. */
 
 @layer components {
   .glass,
@@ -13,122 +14,156 @@
   .glass-strong {
     position: relative;
     isolation: isolate;
-    border: 1px solid var(--glass-edge, rgba(240, 251, 255, 0.38));
-    background-color: var(--glass-base, rgba(255, 255, 255, 0.055));
+    border: 1px solid var(--glass-edge, rgba(255, 255, 255, 0.55));
+    background-color: var(--glass-base, rgba(255, 255, 255, 0.032));
     background-image:
       /* specular sweep across the top rim, gone by the middle: centre stays clear */
       linear-gradient(112deg,
-        rgba(255, 255, 255, var(--glass-top-glint, 0.34)) 0%,
-        rgba(255, 255, 255, 0.10) 18%,
-        transparent 42%),
+        rgba(255, 255, 255, var(--glass-top-glint, 0.40)) 0%,
+        rgba(255, 255, 255, 0.12) 14%,
+        transparent 38%),
       /* corner glint */
       radial-gradient(90% 70% at 0% 0%,
-        rgba(255, 255, 255, var(--glass-corner-glint, 0.22)),
+        rgba(255, 255, 255, var(--glass-corner-glint, 0.26)),
         transparent 50%),
       /* colour only where crystal bends it: bottom-right rim */
       radial-gradient(95% 85% at 100% 100%,
-        hsl(var(--accent) / var(--glass-tint, 0.16)),
+        hsl(var(--accent) / var(--glass-tint, 0.12)),
         transparent 58%),
       linear-gradient(145deg,
-        rgba(255, 255, 255, 0.10),
+        rgba(255, 255, 255, 0.035),
         transparent 45%,
-        hsl(var(--primary) / 0.07));
-    /* Just enough blur to take the harsh edge off busy art behind the glass —
-       never the even frost veil. Saturation/contrast do the crystal work. */
+        hsl(var(--primary) / 0.045));
+    /* Near-clear: just enough blur to soften busy art at the rim — never the
+       even frost veil. Saturation/contrast push colour like bent light. */
     -webkit-backdrop-filter:
-      blur(var(--glass-blur, 5px))
-      saturate(var(--glass-saturation, 190%))
-      contrast(var(--glass-contrast, 1.06));
+      blur(var(--glass-blur, 2.5px))
+      saturate(var(--glass-saturation, 175%))
+      contrast(var(--glass-contrast, 1.05));
     backdrop-filter:
-      blur(var(--glass-blur, 5px))
-      saturate(var(--glass-saturation, 190%))
-      contrast(var(--glass-contrast, 1.06));
+      blur(var(--glass-blur, 2.5px))
+      saturate(var(--glass-saturation, 175%))
+      contrast(var(--glass-contrast, 1.05));
     box-shadow:
-      0 14px 38px rgba(2, 6, 18, var(--glass-shadow, 0.28)),
-      inset 0 1px 0 rgba(255, 255, 255, var(--glass-inner-light, 0.45)),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.10),
-      inset 1px 0 0 rgba(255, 255, 255, 0.14),
-      inset -1px 0 0 rgba(255, 255, 255, 0.05);
+      0 14px 38px rgba(2, 6, 18, var(--glass-shadow, 0.26)),
+      inset 0 1px 0 rgba(255, 255, 255, var(--glass-inner-light, 0.62)),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.18),
+      inset 1px 0 0 rgba(255, 255, 255, 0.20),
+      inset -1px 0 0 rgba(255, 255, 255, 0.08),
+      /* rim bands: light pooled at the edges, like the tile's bent rim */
+      inset 0 16px 24px -16px rgba(255, 255, 255, 0.30),
+      inset 0 -16px 24px -16px rgba(255, 255, 255, 0.12),
+      inset 16px 0 24px -18px rgba(255, 255, 255, 0.14),
+      inset -16px 0 24px -18px rgba(255, 255, 255, 0.07);
   }
 
   /* Crystal Soft — supporting surfaces and compact cards. */
   .glass-soft {
-    --glass-blur: 3px;
-    --glass-saturation: 175%;
-    --glass-contrast: 1.04;
-    --glass-base: rgba(255, 255, 255, 0.042);
-    --glass-edge: rgba(240, 251, 255, 0.26);
-    --glass-top-glint: 0.24;
-    --glass-corner-glint: 0.16;
-    --glass-tint: 0.11;
+    --glass-blur: 1.5px;
+    --glass-saturation: 160%;
+    --glass-contrast: 1.03;
+    --glass-base: rgba(255, 255, 255, 0.025);
+    --glass-edge: rgba(255, 255, 255, 0.42);
+    --glass-top-glint: 0.30;
+    --glass-corner-glint: 0.18;
+    --glass-tint: 0.08;
     --glass-shadow: 0.18;
-    --glass-inner-light: 0.32;
+    --glass-inner-light: 0.50;
     box-shadow:
       0 8px 24px rgba(2, 6, 18, 0.18),
-      inset 0 1px 0 rgba(255, 255, 255, 0.32),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+      inset 0 1px 0 rgba(255, 255, 255, 0.50),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+      inset 0 14px 22px -14px rgba(255, 255, 255, 0.24),
+      inset 0 -14px 22px -14px rgba(255, 255, 255, 0.09);
   }
 
   /* Crystal Standard — default panels and tournament cards. */
   .glass {
-    --glass-blur: 5px;
-    --glass-saturation: 190%;
-    --glass-contrast: 1.06;
-    --glass-base: rgba(255, 255, 255, 0.055);
-    --glass-edge: rgba(240, 251, 255, 0.38);
-    --glass-top-glint: 0.34;
-    --glass-corner-glint: 0.22;
-    --glass-tint: 0.16;
-    --glass-shadow: 0.28;
-    --glass-inner-light: 0.45;
+    --glass-blur: 2.5px;
+    --glass-saturation: 175%;
+    --glass-contrast: 1.05;
+    --glass-base: rgba(255, 255, 255, 0.032);
+    --glass-edge: rgba(255, 255, 255, 0.55);
+    --glass-top-glint: 0.40;
+    --glass-corner-glint: 0.26;
+    --glass-tint: 0.12;
+    --glass-shadow: 0.26;
+    --glass-inner-light: 0.62;
   }
 
   /* Crystal Hero — navigation, featured panels and important dialogs. */
   .glass-strong {
-    --glass-blur: 8px;
-    --glass-saturation: 205%;
-    --glass-contrast: 1.09;
-    --glass-base: rgba(255, 255, 255, 0.07);
-    --glass-edge: rgba(240, 251, 255, 0.48);
-    --glass-top-glint: 0.42;
-    --glass-corner-glint: 0.28;
-    --glass-tint: 0.20;
-    --glass-shadow: 0.34;
-    --glass-inner-light: 0.55;
+    --glass-blur: 4px;
+    --glass-saturation: 190%;
+    --glass-contrast: 1.08;
+    --glass-base: rgba(255, 255, 255, 0.045);
+    --glass-edge: rgba(255, 255, 255, 0.65);
+    --glass-top-glint: 0.50;
+    --glass-corner-glint: 0.32;
+    --glass-tint: 0.14;
+    --glass-shadow: 0.32;
+    --glass-inner-light: 0.70;
     box-shadow:
-      0 18px 46px rgba(2, 6, 18, 0.32),
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.55),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.14),
-      inset 1px 0 0 rgba(255, 255, 255, 0.18),
-      inset -1px 0 0 rgba(255, 255, 255, 0.07);
+      0 18px 46px rgba(2, 6, 18, 0.30),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.70),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.22),
+      inset 1px 0 0 rgba(255, 255, 255, 0.26),
+      inset -1px 0 0 rgba(255, 255, 255, 0.10),
+      inset 0 18px 26px -16px rgba(255, 255, 255, 0.34),
+      inset 0 -18px 26px -16px rgba(255, 255, 255, 0.14),
+      inset 18px 0 26px -18px rgba(255, 255, 255, 0.16);
   }
 
-  /* Primary actions: a crystal pill — translucent colour, bright rim,
-     specular top edge. Centre stays clear enough for the label to read. */
+  /* Primary actions: a crystal pill like the hero tile — translucent colour
+     at the rim, clear centre, bright edge. Pair with light text. */
   .crystal-btn {
-    border: 1px solid rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.60);
+    background-color: rgba(255, 255, 255, 0.06);
     background-image:
       linear-gradient(112deg,
-        rgba(255, 255, 255, 0.38) 0%,
-        rgba(255, 255, 255, 0.10) 22%,
-        transparent 45%),
+        rgba(255, 255, 255, 0.45) 0%,
+        rgba(255, 255, 255, 0.14) 20%,
+        transparent 42%),
+      radial-gradient(120% 160% at 100% 100%,
+        hsl(var(--accent) / 0.35),
+        transparent 60%),
       linear-gradient(135deg,
-        hsl(var(--primary) / 0.92),
-        hsl(var(--accent) / 0.88));
-    -webkit-backdrop-filter: saturate(190%) contrast(1.05);
-    backdrop-filter: saturate(190%) contrast(1.05);
+        hsl(var(--primary) / 0.38),
+        hsl(var(--accent) / 0.30));
+    -webkit-backdrop-filter: blur(3px) saturate(190%) contrast(1.05);
+    backdrop-filter: blur(3px) saturate(190%) contrast(1.05);
     box-shadow:
-      0 10px 28px hsl(var(--primary) / 0.28),
-      inset 0 1px 0 rgba(255, 255, 255, 0.55),
-      inset 0 -2px 6px rgba(255, 255, 255, 0.12);
+      0 10px 28px hsl(var(--primary) / 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.65),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.20),
+      inset 0 12px 20px -12px rgba(255, 255, 255, 0.35),
+      inset 0 0 14px rgba(255, 255, 255, 0.10);
   }
 
   .crystal-btn:hover {
-    border-color: rgba(255, 255, 255, 0.62);
+    border-color: rgba(255, 255, 255, 0.75);
     box-shadow:
-      0 12px 32px hsl(var(--primary) / 0.34),
-      inset 0 1px 0 rgba(255, 255, 255, 0.65),
-      inset 0 -2px 6px rgba(255, 255, 255, 0.16);
+      0 12px 32px hsl(var(--primary) / 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.75),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.24),
+      inset 0 12px 20px -12px rgba(255, 255, 255, 0.42),
+      inset 0 0 14px rgba(255, 255, 255, 0.14);
+  }
+
+  /* Small icon chips inside crystal cards: same rim, tinted centre. */
+  .crystal-chip {
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    background-color: rgba(255, 255, 255, 0.05);
+    background-image:
+      linear-gradient(145deg,
+        rgba(255, 255, 255, 0.28),
+        transparent 55%),
+      linear-gradient(145deg,
+        hsl(var(--primary) / 0.16),
+        hsl(var(--accent) / 0.10));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      inset 0 -8px 14px -10px rgba(255, 255, 255, 0.18);
   }
 
   /* Keep surfaces readable where backdrop-filter is unavailable. */
@@ -148,11 +183,11 @@
 
   @media (max-width: 640px) {
     .glass {
-      --glass-blur: 4px;
+      --glass-blur: 2px;
     }
 
     .glass-strong {
-      --glass-blur: 6px;
+      --glass-blur: 3px;
     }
   }
 
