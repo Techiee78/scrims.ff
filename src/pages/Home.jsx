@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, CalendarDays, Coins, Gamepad2, Swords, Trophy, Users } from 'lucide-react';
 import useTournamentData from '@/hooks/useTournamentData';
 import TournamentCard from '@/components/tournaments/TournamentCard';
@@ -7,15 +7,15 @@ import { getTimeStatus } from '@/lib/tournamentTime';
 import { coins } from '@/lib/format';
 
 export default function Home() {
-  const { loading, error, user, tournaments, registrations, reload, joinOptimistic, rollbackJoin, settleJoin } = useTournamentData();
+  const { loading, error, user, tournaments, registrations, reload } = useTournamentData();
+  const navigate = useNavigate();
   const upcoming = tournaments
     .filter((item) => getTimeStatus(item) !== 'completed')
     .slice()
     .sort((a, b) => new Date(a.match_time || 0) - new Date(b.match_time || 0));
   const joined = new Set(registrations.map((row) => row.tournament_id));
   const featured = upcoming[0];
-  const balance = Number(user?.wallet_balance ?? user?.wallet?.balance ?? 0);
-
+  
   return (
     <div className="space-y-6">
       <section className="glass-strong relative overflow-hidden rounded-[30px] p-5 sm:p-6">
@@ -44,7 +44,7 @@ export default function Home() {
         </Link>
         <Link to="/wallet" className="glass-soft flex items-center gap-3 rounded-[22px] p-3.5 transition-transform active:scale-[0.98]">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-accent/10 text-accent"><Coins className="h-5 w-5" /></span>
-          <span className="min-w-0"><span className="block text-xs text-muted-foreground">Wallet balance</span><span className="font-display text-lg font-semibold">{coins(balance)}</span></span>
+          <span className="min-w-0"><span className="block text-xs text-muted-foreground">Your coins</span><span className="font-display text-lg font-semibold">Open wallet</span></span>
         </Link>
       </section>
 
@@ -63,7 +63,7 @@ export default function Home() {
             tournament={featured}
             joined={joined.has(featured.id)}
             registration={registrations.find((row) => row.tournament_id === featured.id)}
-            onJoin={() => window.location.assign('/tournaments')}
+            onJoin={() => navigate(`/match/${featured.id}`)}
           />
         )}
         {!loading && !error && !featured && (
