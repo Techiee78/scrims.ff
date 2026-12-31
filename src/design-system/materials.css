@@ -1,5 +1,6 @@
-/* Scrims.ff — Crystal Liquid Glass material engine.
-   Semantic classes stay compatible with existing .glass consumers. */
+/* Scrims.ff — Apple-inspired transparent Liquid Glass prototype.
+   CSS can simulate layered reflection and depth; it cannot reproduce Apple's
+   private optical/refraction pipeline exactly. Keep text/content above overlays. */
 
 @layer components {
   .glass,
@@ -7,111 +8,158 @@
   .glass-strong {
     position: relative;
     isolation: isolate;
-    border: 1px solid var(--glass-edge, rgba(235, 248, 255, 0.19));
-    background-color: var(--glass-base, rgba(10, 18, 31, 0.34));
+    overflow: hidden;
+    border: 1px solid rgba(235, 248, 255, var(--glass-edge-alpha, 0.24));
+    background-color: rgba(13, 23, 39, var(--glass-fill-alpha, 0.16));
     background-image:
-      linear-gradient(118deg,
-        rgba(255, 255, 255, var(--glass-top-glint, 0.14)) 0%,
-        rgba(255, 255, 255, 0.025) 23%,
+      linear-gradient(132deg,
+        rgba(255, 255, 255, var(--glass-sheen, 0.13)) 0%,
+        rgba(255, 255, 255, 0.035) 14%,
+        transparent 36%),
+      radial-gradient(120% 95% at 4% 0%,
+        rgba(255, 255, 255, var(--glass-top-light, 0.14)),
         transparent 48%),
-      radial-gradient(115% 90% at 0% 0%,
-        rgba(255, 255, 255, var(--glass-corner-glint, 0.13)),
-        transparent 52%),
-      radial-gradient(95% 85% at 100% 100%,
-        hsl(var(--accent) / var(--glass-tint, 0.10)),
+      radial-gradient(90% 120% at 100% 100%,
+        hsl(var(--primary) / var(--glass-color-light, 0.09)),
         transparent 58%),
-      linear-gradient(145deg,
-        rgba(255, 255, 255, 0.055),
-        rgba(11, 19, 32, 0.22) 52%,
-        hsl(var(--primary) / 0.055));
+      linear-gradient(155deg,
+        rgba(255, 255, 255, 0.035),
+        rgba(5, 12, 24, 0.10) 52%,
+        rgba(255, 255, 255, 0.018));
     -webkit-backdrop-filter:
-      blur(var(--glass-blur, 26px))
-      saturate(var(--glass-saturation, 185%))
-      contrast(var(--glass-contrast, 1.07));
+      blur(var(--glass-blur, 24px))
+      saturate(var(--glass-saturation, 190%))
+      contrast(var(--glass-contrast, 1.08));
     backdrop-filter:
-      blur(var(--glass-blur, 26px))
-      saturate(var(--glass-saturation, 185%))
-      contrast(var(--glass-contrast, 1.07));
+      blur(var(--glass-blur, 24px))
+      saturate(var(--glass-saturation, 190%))
+      contrast(var(--glass-contrast, 1.08));
     box-shadow:
-      0 14px 38px rgba(2, 6, 18, var(--glass-shadow, 0.30)),
-      inset 0 1.25px 0 rgba(255, 255, 255, var(--glass-inner-light, 0.23)),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.055),
-      inset 1px 0 0 rgba(255, 255, 255, 0.065);
+      0 12px 34px rgba(0, 4, 16, var(--glass-shadow, 0.24)),
+      inset 0 1px 0 rgba(255, 255, 255, var(--glass-rim, 0.42)),
+      inset 0 -1px 0 rgba(220, 242, 255, 0.10),
+      inset 1px 0 0 rgba(255, 255, 255, 0.10),
+      inset -1px 0 0 rgba(255, 255, 255, 0.055);
   }
 
-  /* Crystal Soft — supporting surfaces and compact cards. */
+  /* Thin luminous rim and a moving-light impression without hiding content. */
+  .glass::before,
+  .glass-soft::before,
+  .glass-strong::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: linear-gradient(142deg,
+      rgba(255,255,255,0.52),
+      rgba(255,255,255,0.10) 24%,
+      transparent 48%,
+      rgba(155,220,255,0.16) 76%,
+      rgba(255,255,255,0.34));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: var(--glass-rim-opacity, 0.72);
+  }
+
+  .glass::after,
+  .glass-soft::after,
+  .glass-strong::after {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      radial-gradient(75% 55% at 18% -8%,
+        rgba(255,255,255,0.13), transparent 72%),
+      linear-gradient(112deg,
+        transparent 34%,
+        rgba(255,255,255,0.035) 48%,
+        transparent 62%);
+    opacity: 0.85;
+  }
+
+  .glass > *,
+  .glass-soft > *,
+  .glass-strong > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Soft: supporting cards remain light and highly transparent. */
   .glass-soft {
     --glass-blur: 18px;
-    --glass-saturation: 165%;
-    --glass-contrast: 1.04;
-    --glass-base: rgba(13, 21, 35, 0.27);
-    --glass-edge: rgba(235, 248, 255, 0.14);
-    --glass-top-glint: 0.09;
-    --glass-corner-glint: 0.09;
-    --glass-tint: 0.065;
-    --glass-shadow: 0.20;
-    --glass-inner-light: 0.15;
+    --glass-saturation: 175%;
+    --glass-contrast: 1.05;
+    --glass-fill-alpha: 0.105;
+    --glass-edge-alpha: 0.19;
+    --glass-sheen: 0.085;
+    --glass-top-light: 0.09;
+    --glass-color-light: 0.055;
+    --glass-shadow: 0.17;
+    --glass-rim: 0.30;
+    --glass-rim-opacity: 0.56;
     box-shadow:
-      0 8px 24px rgba(2, 6, 18, 0.20),
-      inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      0 7px 22px rgba(0, 4, 16, 0.16),
+      inset 0 1px 0 rgba(255,255,255,0.30),
+      inset 0 -1px 0 rgba(220,242,255,0.07);
   }
 
-  /* Crystal Standard — default panels and tournament cards. */
+  /* Standard: clearly transparent, with stronger optical edge definition. */
   .glass {
-    --glass-blur: 26px;
-    --glass-saturation: 185%;
-    --glass-contrast: 1.07;
-    --glass-base: rgba(10, 18, 31, 0.34);
-    --glass-edge: rgba(235, 248, 255, 0.19);
-    --glass-top-glint: 0.14;
-    --glass-corner-glint: 0.13;
-    --glass-tint: 0.10;
-    --glass-shadow: 0.30;
-    --glass-inner-light: 0.23;
+    --glass-blur: 24px;
+    --glass-saturation: 190%;
+    --glass-contrast: 1.08;
+    --glass-fill-alpha: 0.16;
+    --glass-edge-alpha: 0.24;
+    --glass-sheen: 0.13;
+    --glass-top-light: 0.14;
+    --glass-color-light: 0.09;
+    --glass-shadow: 0.24;
+    --glass-rim: 0.42;
+    --glass-rim-opacity: 0.72;
   }
 
-  /* Crystal Hero — navigation, featured panels and important dialogs. */
+  /* Hero: navigation and dialogs get a little more tint, not a white/milky fill. */
   .glass-strong {
-    --glass-blur: 32px;
+    --glass-blur: 30px;
     --glass-saturation: 205%;
     --glass-contrast: 1.10;
-    --glass-base: rgba(8, 15, 28, 0.46);
-    --glass-edge: rgba(240, 251, 255, 0.24);
-    --glass-top-glint: 0.19;
-    --glass-corner-glint: 0.17;
-    --glass-tint: 0.145;
-    --glass-shadow: 0.37;
-    --glass-inner-light: 0.28;
+    --glass-fill-alpha: 0.205;
+    --glass-edge-alpha: 0.31;
+    --glass-sheen: 0.18;
+    --glass-top-light: 0.18;
+    --glass-color-light: 0.13;
+    --glass-shadow: 0.30;
+    --glass-rim: 0.52;
+    --glass-rim-opacity: 0.86;
     box-shadow:
-      0 18px 46px rgba(2, 6, 18, 0.36),
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.28),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.075),
-      inset 1px 0 0 rgba(255, 255, 255, 0.08);
+      0 16px 42px rgba(0, 4, 16, 0.30),
+      inset 0 1.5px 0 rgba(255,255,255,0.48),
+      inset 0 -1px 0 rgba(220,242,255,0.12),
+      inset 1px 0 0 rgba(255,255,255,0.13),
+      inset -1px 0 0 rgba(255,255,255,0.07);
   }
 
-  /* Keep surfaces readable where backdrop-filter is unavailable. */
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .glass,
     .glass-soft,
     .glass-strong {
-      background-color: rgba(12, 20, 34, 0.94);
-      background-image: linear-gradient(
-        145deg,
-        rgba(255, 255, 255, 0.09),
-        rgba(12, 20, 34, 0.94) 55%,
-        hsl(var(--primary) / 0.06)
-      );
+      background-color: rgba(12, 20, 34, 0.88);
+      background-image: linear-gradient(145deg,
+        rgba(255,255,255,0.10),
+        rgba(12,20,34,0.88) 60%,
+        rgba(12,20,34,0.92));
     }
   }
 
   @media (max-width: 640px) {
-    .glass {
-      --glass-blur: 22px;
-    }
-
-    .glass-strong {
-      --glass-blur: 26px;
-    }
+    .glass-soft { --glass-blur: 14px; }
+    .glass { --glass-blur: 18px; }
+    .glass-strong { --glass-blur: 22px; }
   }
 
   @media (prefers-reduced-motion: no-preference) {
