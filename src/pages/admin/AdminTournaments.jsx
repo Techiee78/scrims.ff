@@ -54,10 +54,10 @@ export default function AdminTournaments() {
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="font-display text-lg font-semibold">Tournaments</h1>
+          <h1 className="type-h1 font-display font-semibold">Tournaments</h1>
           <p className="text-[11px] text-muted-foreground">{items.length} matches</p>
         </div>
         <Button
@@ -83,7 +83,7 @@ export default function AdminTournaments() {
           {items.map((t) => (
             <div
               key={t.id}
-              className="glass-soft flex items-center gap-3 rounded-2xl px-4 py-3"
+              className="glass rounded-2xl border border-white/10 flex items-center gap-3 px-4 py-4"
             >
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold">{t.title}</p>
