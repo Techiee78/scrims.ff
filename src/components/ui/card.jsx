@@ -1,12 +1,24 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import LiquidGlassSurface from "@/components/ui/LiquidGlassSurface"
 
 const Card = React.forwardRef(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn("glass-soft rounded-2xl border border-white/10 text-card-foreground shadow-sm", className)}
-    {...props} />
+    className={cn("liquid-glass-card relative isolate rounded-2xl border border-white/10 text-card-foreground shadow-sm", className)}
+    {...props}
+  >
+    <LiquidGlassSurface
+      aria-hidden="true"
+      variant="soft"
+      className="pointer-events-none absolute inset-0 rounded-[inherit]"
+      style={{ display: "block", position: "absolute", inset: 0, width: "100%", height: "100%" }}
+    >
+      <span aria-hidden="true" />
+    </LiquidGlassSurface>
+    {props.children}
+  </div>
 ))
 Card.displayName = "Card"
 
