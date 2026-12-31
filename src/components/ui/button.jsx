@@ -17,7 +17,8 @@ const buttonVariants = cva(
           "glass-soft border border-white/10 text-foreground shadow-sm hover:border-white/20 hover:bg-white/10",
         secondary:
           "glass-soft border border-white/10 text-secondary-foreground shadow-sm hover:bg-white/10",
-        ghost: "hover:bg-white/[0.07] hover:text-foreground",
+        ghost:
+          "glass-soft border border-white/5 text-foreground hover:border-white/15 hover:bg-white/[0.07]",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
