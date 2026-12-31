@@ -8,8 +8,7 @@
   --space-4: 32px;
   --space-5: 40px;
   --space-6: 48px;
-  --space-7: 56px;
-  --space-8: 64px;
+  --space-7: 64px;
 
   /* Semantic color aliases; these intentionally reuse the current theme. */
   --color-canvas: hsl(var(--background));
