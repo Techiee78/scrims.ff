@@ -1,4 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Space+Grotesk:wght@400..700&display=swap');
+@import './design-system/tokens.css';
+@import './design-system/typography.css';
 
 @tailwind base;
 @tailwind components;
