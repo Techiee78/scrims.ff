@@ -4,6 +4,7 @@ import { useAuth } from '@/lib/AuthContext';
 import { Button } from '@/components/ui/button';
 import ScreenHeader from '@/components/layout/ScreenHeader';
 import { cn } from '@/lib/utils';
+import LiquidGlassSurface from '@/components/ui/LiquidGlassSurface';
 
 const items = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -43,9 +44,10 @@ export default function AdminLayout() {
 
   return (
     <div className="app-ambient-base min-h-[100dvh] pb-16" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 4rem)' }}>
-      <header
-        className="glass-strong sticky top-0 z-30 border-b border-white/10"
-        style={{ paddingTop: 'env(safe-area-inset-top)' }}
+      <LiquidGlassSurface
+        variant="hero"
+        className="sticky top-0 z-30 w-full flex-col rounded-none border-b border-white/10"
+        style={{ paddingTop: 'env(safe-area-inset-top)', display: 'flex', width: '100%' }}
       >
         <div className="mx-auto max-w-6xl px-4 py-4 md:px-6">
           <ScreenHeader
@@ -74,7 +76,7 @@ export default function AdminLayout() {
             </NavLink>
           ))}
         </nav>
-      </header>
+      </LiquidGlassSurface>
       <main className="mx-auto max-w-6xl px-4 py-6 md:px-6 md:py-8">
         <Outlet />
       </main>
