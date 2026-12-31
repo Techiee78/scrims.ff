@@ -36,7 +36,7 @@ export default function WithdrawalRequestCard({ request, onDecide }) {
   };
 
   return (
-    <div className="glass space-y-2 rounded-[22px] px-4 py-3">
+    <div className="glass rounded-[24px] border border-white/10 p-4 space-y-3">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold">
@@ -50,7 +50,7 @@ export default function WithdrawalRequestCard({ request, onDecide }) {
         <DepositStatusPill status={request.status} />
       </div>
 
-      <div className="rounded-2xl bg-white/[0.03] px-3 py-2">
+      <div className="glass-soft rounded-2xl border border-white/[0.07] px-3 py-3">
         <div className="flex items-center justify-between">
           <p className="font-display text-sm font-semibold">
             ₹{formatCoins(request.coins)}
