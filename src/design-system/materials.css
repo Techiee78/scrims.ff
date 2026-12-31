@@ -183,3 +183,29 @@
     }
   }
 }
+
+/* Keep shared card content above the engine's refractive material layer. */
+@layer components {
+  .liquid-glass-card > [data-liquid-glass="material"] {
+    z-index: 0;
+  }
+
+  .liquid-glass-card > :not([data-liquid-glass="material"]) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .liquid-glass-dialog {
+    isolation: isolate;
+    background: transparent;
+  }
+
+  .liquid-glass-dialog > [data-liquid-glass="material"] {
+    z-index: 0;
+  }
+
+  .liquid-glass-dialog > :not([data-liquid-glass="material"]) {
+    position: relative;
+    z-index: 1;
+  }
+}
