@@ -8,8 +8,8 @@ export default function TopBar({ user, onProfile }) {
       className="fixed inset-x-0 top-0 z-40 px-4"
       style={{ paddingTop: 'calc(env(safe-area-inset-top) + 1rem)' }}
     >
-      <div className="mx-auto flex w-full max-w-md items-center justify-between gap-1 md:max-w-2xl">
-        <div className="glass flex shrink-0 items-center gap-2 rounded-full py-2 pl-2 pr-3">
+      <div className="mx-auto flex w-full max-w-md items-center justify-between gap-2 md:max-w-2xl">
+        <div className="glass-soft app-topbar-surface flex shrink-0 items-center gap-2 py-2 pl-2 pr-3">
           <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground">
             <Flame className="h-3.5 w-3.5" />
           </span>
@@ -24,7 +24,7 @@ export default function TopBar({ user, onProfile }) {
           type="button"
           onClick={onProfile}
           aria-label="Profile"
-          className="glass flex h-11 w-11 items-center justify-center rounded-full transition-transform duration-300 hover:scale-105"
+          className="glass-soft flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-transform duration-300 hover:scale-105"
         >
           <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent font-display text-xs font-semibold text-primary-foreground">
             {initials(user)}
