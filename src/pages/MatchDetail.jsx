@@ -65,7 +65,7 @@ export default function MatchDetail() {
   const joined = registrations.some((item) => String(item.tournament_id) === String(tournament.id));
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <ScreenHeader
         title={tournament.title}
         subtitle={`${tournament.mode || 'Full Map'} · ${tournament.team_type || 'Solo'}`}
