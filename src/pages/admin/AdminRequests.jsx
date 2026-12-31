@@ -84,10 +84,10 @@ export default function AdminRequests() {
   const decided = data?.decided || [];
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <div className="flex items-end justify-between gap-2">
         <div>
-          <h1 className="font-display text-lg font-semibold">Deposit requests</h1>
+          <h1 className="type-h1 font-display font-semibold">Deposit requests</h1>
           <p className="text-sm text-muted-foreground">
             Verify each UPI payment in your bank account, then approve or reject it.
           </p>
@@ -117,7 +117,7 @@ export default function AdminRequests() {
 
       {error && <div className="rounded-2xl bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</div>}
 
-      <div className="glass-soft no-scrollbar flex gap-1.5 overflow-x-auto rounded-full p-1">
+      <div className="glass no-scrollbar flex gap-1.5 overflow-x-auto rounded-full border border-white/10 p-1.5">
         {TABS.map((opt) => {
           const active = tab === opt.key;
           const count = opt.key === 'pending' ? pending.length : opt.key === 'decided' ? decided.length : audit.length;

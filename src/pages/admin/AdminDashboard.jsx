@@ -9,7 +9,7 @@ const REFRESH_MS = 15000;
 
 function StatCard({ icon: Icon, value, label }) {
   return (
-    <div className="glass-soft flex items-center gap-3 rounded-2xl px-3.5 py-3">
+    <div className="glass rounded-2xl border border-white/10 p-4 flex items-center gap-3">
       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
         <Icon className="h-4 w-4" />
       </span>
@@ -58,10 +58,10 @@ export default function AdminDashboard() {
   const liveMatches = stats.liveMatches || [];
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h1 className="font-display text-lg font-semibold">Dashboard</h1>
+          <h1 className="type-h1 font-display font-semibold">Dashboard</h1>
           <p className="text-[11px] text-muted-foreground">Overview of your tournament activity.</p>
         </div>
         <span className="glass-soft inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
@@ -70,7 +70,7 @@ export default function AdminDashboard() {
         </span>
       </div>
 
-      <div className="grid grid-cols-2 gap-2 md:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
         <StatCard icon={Trophy} value={stats.tournaments} label="Tournaments" />
         <StatCard icon={Radio} value={stats.live} label="Live now" />
         <StatCard icon={CalendarClock} value={stats.upcoming} label="Upcoming" />
@@ -79,13 +79,13 @@ export default function AdminDashboard() {
         <StatCard icon={Coins} value={coins(stats.prizePool)} label="Prize pool" />
       </div>
 
-      <div className="glass-soft rounded-2xl px-4 py-2.5 text-[11px] text-muted-foreground">
+      <div className="glass-strong rounded-2xl border border-white/10 px-4 py-4 text-sm text-muted-foreground">
         Players hold <span className="font-semibold text-foreground">{coins(stats.coins)} coins</span> across all wallets.
       </div>
 
       <div>
         <div className="mb-2 flex items-center justify-between">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+          <p className="type-small font-semibold uppercase tracking-[0.16em] text-muted-foreground">
             Live matches
           </p>
           <p className="text-[10px] text-muted-foreground">Auto-updates every 15s</p>
