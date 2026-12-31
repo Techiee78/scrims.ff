@@ -1,5 +1,5 @@
 // Browser CORS for the app's Edge Functions.
-// The app is served from the Base44 domain, so every function call is
+// The app is served from its own domain, so every function call is
 // cross-origin: without these headers the browser blocks the response and
 // the app can never reach its backend.
 export const corsHeaders: Record<string, string> = {

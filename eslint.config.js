@@ -11,7 +11,13 @@ export default [
       "src/pages/**/*.{js,mjs,cjs,jsx}",
       "src/Layout.jsx",
     ],
-    ignores: ["src/lib/**/*", "src/components/ui/**/*"],
+    // Vendored liquid-glass engine (charles-liquid-glass kit) is not React
+    // code; its internal helpers trip react-hooks. GlassHero.jsx is linted.
+    ignores: [
+      "src/lib/**/*",
+      "src/components/ui/**/*",
+      "src/components/glass/liquid-glass.js",
+    ],
     ...pluginJs.configs.recommended,
     ...pluginReact.configs.flat.recommended,
     languageOptions: {

@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, CalendarDays, Coins, Gamepad2, Swords, Trophy, Users } from 'lucide-react';
+import { ArrowRight, CalendarDays, Coins, Swords, Trophy, Users } from 'lucide-react';
+import GlassHero from '@/components/glass/GlassHero';
 import useTournamentData from '@/hooks/useTournamentData';
 import TournamentCard from '@/components/tournaments/TournamentCard';
 import StateScreen from '@/components/states/StateScreen';
@@ -17,24 +18,50 @@ export default function Home() {
   
   return (
     <div className="space-y-6">
-      <section className="glass-strong relative overflow-hidden rounded-[30px] p-5 sm:p-6">
-        <div aria-hidden className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full bg-primary/20 blur-[70px]" />
+      {/* Clear-crystal hero: the draggable WebGL tile bends the gradient and
+          headline under it. Marked layers carry gradients/text only (no blur
+          filters, shadows or pseudo-overlays the engine cannot redraw);
+          the CTA stays unmarked so it keeps its clicks above the glass. */}
+      <GlassHero
+        look="crystal"
+        mode="drag"
+        refreshKey={user?.full_name || ''}
+        className="relative overflow-hidden rounded-[30px] p-5 sm:p-6"
+        style={{
+          background:
+            'linear-gradient(150deg, hsl(var(--card)) 0%, hsl(252 30% 7%) 55%, hsl(var(--primary) / 0.14) 130%)',
+        }}
+      >
+        <div
+          data-glass-layer
+          aria-hidden
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(420px 220px at 85% -10%, hsl(var(--primary) / 0.28), transparent 65%), radial-gradient(360px 200px at -10% 110%, hsl(var(--accent) / 0.22), transparent 65%)',
+          }}
+        />
         <div className="relative">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Scrims.ff arena</p>
-          <h1 className="mt-2 max-w-[18rem] font-display text-3xl font-semibold leading-tight tracking-tight">
+          <p data-glass-layer className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+            Scrims.ff arena
+          </p>
+          <h1
+            data-glass-layer
+            className="mt-2 max-w-[16rem] font-display text-4xl font-bold leading-[1.05] tracking-tight"
+          >
             Ready to drop in{user?.full_name ? `, ${user.full_name.split(' ')[0]}` : ''}?
           </h1>
-          <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted-foreground">
+          <p data-glass-layer className="mt-2 max-w-xs text-sm leading-relaxed text-muted-foreground">
             Find your next room, lock your slot and play for the win.
           </p>
-          <Link to="/tournaments" className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/15 transition-transform active:scale-[0.98]">
+          <Link
+            to="/tournaments"
+            className="crystal-btn mt-5 inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold text-primary-foreground transition-transform active:scale-[0.98]"
+          >
             Explore tournaments <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
-        <div aria-hidden className="pointer-events-none absolute bottom-4 right-4 rotate-[-12deg] text-primary/20">
-          <Gamepad2 className="h-24 w-24" strokeWidth={1.1} />
-        </div>
-      </section>
+      </GlassHero>
 
       <section className="grid grid-cols-2 gap-3">
         <Link to="/my-matches" className="glass-soft flex items-center gap-3 rounded-[22px] p-3.5 transition-transform active:scale-[0.98]">

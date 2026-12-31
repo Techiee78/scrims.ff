@@ -1,7 +1,6 @@
 // Shared helper: get the current Supabase access token so it can be
 // passed to backend functions via the __supabase_token body field.
-// This app authenticates via Supabase (not Base44 auth), so backend
-// functions read the token from the body to verify the session.
+// Backend functions read the token from the body to verify the session.
 import { getSupabase } from '@/lib/supabaseClient';
 
 export async function getSupabaseToken() {

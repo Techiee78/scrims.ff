@@ -1,6 +1,7 @@
-// Frontend Supabase client. Lazily initialized after fetching the
-// public URL + anon key from the getSupabaseConfig backend function.
-// The anon key is public by design and protected by RLS; the
+// Frontend Supabase client. Config comes from VITE_SUPABASE_URL /
+// VITE_SUPABASE_ANON_KEY when set; otherwise it is fetched from the
+// getSupabaseConfig backend function (the deployed project's public
+// endpoint). The anon key is public by design and protected by RLS; the
 // service_role key is never used client-side.
 import { createClient } from '@supabase/supabase-js';
 
@@ -13,6 +14,12 @@ let clientPromise = null;
 
 async function loadConfig() {
   if (cachedConfig) return cachedConfig;
+  const envUrl = import.meta.env.VITE_SUPABASE_URL;
+  const envAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+  if (envUrl && envAnonKey) {
+    cachedConfig = { url: envUrl, anonKey: envAnonKey };
+    return cachedConfig;
+  }
   const res = await fetch(CONFIG_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

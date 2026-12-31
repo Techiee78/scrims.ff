@@ -1,6 +1,4 @@
 import React, { createContext, useState, useContext, useEffect, useCallback } from 'react';
-import { base44 } from '@/api/base44Client';
-import { appParams } from '@/lib/app-params';
 import { getSupabase } from '@/lib/supabaseClient';
 import { isOnResetPage, markRecoveryVerified } from '@/lib/passwordRecovery';
 
@@ -65,7 +63,7 @@ export const AuthProvider = ({ children }) => {
 
         // App is open to Supabase-authenticated users; keep the same
         // context field names the rest of the app reads.
-        setAppPublicSettings({ id: appParams?.appId || null, public_settings: {} });
+        setAppPublicSettings({ public_settings: {} });
         setIsLoadingPublicSettings(false);
 
         const { data: { session } } = await supa.auth.getSession();
