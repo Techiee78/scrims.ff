@@ -4,7 +4,6 @@ import useTournamentData from '@/hooks/useTournamentData';
 import TournamentCard from '@/components/tournaments/TournamentCard';
 import StateScreen from '@/components/states/StateScreen';
 import { getTimeStatus } from '@/lib/tournamentTime';
-import { coins } from '@/lib/format';
 
 export default function Home() {
   const { loading, error, user, tournaments, registrations, reload } = useTournamentData();
