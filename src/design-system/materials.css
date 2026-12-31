@@ -1,3 +1,12 @@
+/* Real refraction surfaces powered by @samasante/liquid-glass. */
+@layer components {
+  .liquid-glass-engine {
+    isolation: isolate;
+    border: 1px solid rgba(232, 247, 255, 0.24);
+    color: inherit;
+  }
+}
+
 /* Scrims.ff — Apple-inspired transparent Liquid Glass prototype.
    CSS can simulate layered reflection and depth; it cannot reproduce Apple's
    private optical/refraction pipeline exactly. Keep text/content above overlays. */
