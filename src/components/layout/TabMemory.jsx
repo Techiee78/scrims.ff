@@ -1,18 +1,16 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-// The three bottom tabs, in bar order. Everything under a tab root belongs to
-// that tab, so a deeper screen can be restored later without touching routes.
-export const TAB_ROOTS = ['/tournaments', '/my-matches', '/wallet'];
+// User-facing tab roots; deeper screens remain associated with their parent tab.
+export const TAB_ROOTS = ['/', '/tournaments', '/my-matches', '/wallet'];
 
 export function tabRootOf(pathname) {
-  return TAB_ROOTS.find((root) => root === pathname || pathname.startsWith(`${root}/`)) || null;
+  if (pathname === '/') return '/';
+  return TAB_ROOTS.find((root) => root !== '/' && (root === pathname || pathname.startsWith(`${root}/`))) || null;
 }
 
 const TabMemoryContext = createContext(null);
 
-// In-memory only (never persisted): remembers the last path and scroll offset
-// per tab for this session, so switching tabs feels like a native tab bar.
 export function TabMemoryProvider({ children }) {
   const location = useLocation();
   const navigate = useNavigate();
@@ -35,8 +33,6 @@ export function TabMemoryProvider({ children }) {
     };
   }, [location.pathname]);
 
-  // Put the player back where they left off. Runs after ScrollToTop, which
-  // resets the window on every navigation.
   useEffect(() => {
     const y = scrollByPath.current[location.pathname] ?? 0;
     if (y <= 0) return undefined;
@@ -48,7 +44,6 @@ export function TabMemoryProvider({ children }) {
 
   const onTabClick = useCallback(
     (root, isActive) => {
-      // Re-tapping the tab you are already on returns to its first screen.
       if (isActive) {
         navigate(root);
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
