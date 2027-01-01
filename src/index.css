@@ -144,3 +144,17 @@
     scrollbar-width: none;
   }
 }
+
+
+/* Global accessibility fallback for motion-heavy interactions. Framer Motion
+   also reads this preference; this protects CSS transitions and keyframes. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
