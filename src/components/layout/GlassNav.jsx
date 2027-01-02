@@ -43,7 +43,7 @@ export default function GlassNav() {
   return (
     <nav aria-label="Main navigation" className="fixed inset-x-0 bottom-0 z-40 px-3 sm:px-4"
       style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 0.75rem)' }}>
-      <div className="glass-strong app-nav-surface mx-auto flex w-full max-w-md items-center gap-0.5 md:max-w-2xl"
+      <div className="glass-strong app-nav-surface lens mx-auto flex w-full max-w-md items-center gap-0.5 md:max-w-2xl"
         style={{
           transform: `scale(${compact ? 0.96 : 1})`,
           transformOrigin: 'bottom center',

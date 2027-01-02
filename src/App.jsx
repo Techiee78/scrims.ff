@@ -1,4 +1,5 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
+import { initCrystalLens } from '@/lib/crystalLens';
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
@@ -98,6 +99,11 @@ const AuthenticatedApp = () => {
 };
 
 function App() {
+  // Phase-1 crystal-lens bypass: SVG-displacement backdrop on tagged
+  // chrome (nav/top bar/home tiles). No-op outside Chromium engines and
+  // with ?lens=off. See src/lib/crystalLens.js.
+  useEffect(() => initCrystalLens(), []);
+
   return (
     <AuthProvider>
       <QueryClientProvider client={queryClientInstance}>
