@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ArrowDownToLine, Coins, Plus, Trophy } from 'lucide-react';
+import { ArrowDownToLine, Coins, Plus } from 'lucide-react';
 import { callFunction } from '@/lib/callFunction';
 import { coins as formatCoins } from '@/lib/format';
 import TransactionHistory from '@/components/wallet/TransactionHistory';
@@ -84,14 +84,14 @@ export default function Wallet() {
         )}
 
         <section className="glass-strong relative overflow-hidden rounded-[30px] p-5">
+          {/* One total, everywhere: wallet.balance already includes winnings
+              (creditWinnings adds to balance AND total_won), so this is NOT
+              balance + total_won — that would double-count. total_won stays
+              backend-only as the withdrawable cap below. */}
           <div className="flex items-center justify-between">
             <span className="flex items-center gap-2 text-xs font-semibold tracking-tight text-muted-foreground">
               <Coins className="h-3.5 w-3.5 text-primary" />
-              Balance
-            </span>
-            <span className="glass-soft flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium text-muted-foreground">
-              <Trophy className="h-3 w-3 text-primary" />
-              {formatCoins(wallet?.total_won)} won
+              Total balance
             </span>
           </div>
           <p className="mt-3 font-display text-4xl font-semibold tracking-tight">
@@ -99,7 +99,7 @@ export default function Wallet() {
             <span className="ml-2 text-sm font-medium text-muted-foreground">coins</span>
           </p>
           <p className="mt-2 text-sm text-muted-foreground">
-            Coins are in-app credits used for entry fees.
+            Includes winnings. Only the winnings portion can be withdrawn.
           </p>
 
           <div className="mt-4 grid grid-cols-2 gap-2">
