@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useLocation, useNavigate, useOutlet } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useAuth } from '@/lib/AuthContext';
@@ -15,6 +16,21 @@ export default function AppShell() {
   const location = useLocation();
   const outlet = useOutlet();
 
+  // While the route fades, the moving page forces every fixed glass
+  // surface (nav, top bar, lens filters) to repaint its backdrop each
+  // frame — the main source of switch jank on phones. `route-switching`
+  // (see materials.css) drops backdrop-filter for ~one transition, then
+  // the browser restores it. Paint-only, no layout effect.
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.add('route-switching');
+    const timer = setTimeout(() => root.classList.remove('route-switching'), 320);
+    return () => {
+      clearTimeout(timer);
+      root.classList.remove('route-switching');
+    };
+  }, [location.pathname]);
+
   return (
     <TabMemoryProvider>
       <div className="relative min-h-[100dvh]">
@@ -24,10 +40,10 @@ export default function AppShell() {
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={location.pathname}
-              initial={{ opacity: 0, x: 24 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -24 }}
-              transition={{ duration: 0.25, ease: 'easeOut' }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
             >
               <ConnectionBanner />
               <ShellErrorBoundary key={location.pathname}>{outlet}</ShellErrorBoundary>

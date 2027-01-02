@@ -47,7 +47,7 @@ export default function GlassNav() {
         style={{
           transform: `scale(${compact ? 0.96 : 1})`,
           transformOrigin: 'bottom center',
-          transition: 'transform 500ms cubic-bezier(0.22, 1, 0.36, 1)',
+          transition: 'transform 250ms cubic-bezier(0.22, 1, 0.36, 1)',
           willChange: 'transform',
         }}>
         {items.map(({ to, label, icon: Icon, end }) => (

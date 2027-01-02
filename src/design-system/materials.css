@@ -19,12 +19,12 @@
     background-image:
       /* specular sweep across the top rim, gone by the middle: centre stays clear */
       linear-gradient(112deg,
-        rgba(255, 255, 255, var(--glass-top-glint, 0.14)) 0%,
-        rgba(255, 255, 255, 0.04) 14%,
+        rgba(255, 255, 255, var(--glass-top-glint, 0.40)) 0%,
+        rgba(255, 255, 255, 0.12) 14%,
         transparent 38%),
       /* corner glint */
       radial-gradient(90% 70% at 0% 0%,
-        rgba(255, 255, 255, var(--glass-corner-glint, 0.10)),
+        rgba(255, 255, 255, var(--glass-corner-glint, 0.26)),
         transparent 50%),
       /* colour only where crystal bends it: bottom-right rim */
       radial-gradient(95% 85% at 100% 100%,
@@ -46,15 +46,15 @@
       contrast(var(--glass-contrast, 1.05));
     box-shadow:
       0 14px 38px rgba(2, 6, 18, var(--glass-shadow, 0.26)),
-      inset 0 1px 0 rgba(255, 255, 255, var(--glass-inner-light, 0.28)),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.08),
-      inset 1px 0 0 rgba(255, 255, 255, 0.09),
-      inset -1px 0 0 rgba(255, 255, 255, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, var(--glass-inner-light, 0.62)),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.18),
+      inset 1px 0 0 rgba(255, 255, 255, 0.20),
+      inset -1px 0 0 rgba(255, 255, 255, 0.08),
       /* rim bands: light pooled at the edges, like the tile's bent rim */
-      inset 0 16px 24px -16px rgba(255, 255, 255, 0.10),
-      inset 0 -16px 24px -16px rgba(255, 255, 255, 0.05),
-      inset 16px 0 24px -18px rgba(255, 255, 255, 0.06),
-      inset -16px 0 24px -18px rgba(255, 255, 255, 0.03);
+      inset 0 16px 24px -16px rgba(255, 255, 255, 0.30),
+      inset 0 -16px 24px -16px rgba(255, 255, 255, 0.12),
+      inset 16px 0 24px -18px rgba(255, 255, 255, 0.14),
+      inset -16px 0 24px -18px rgba(255, 255, 255, 0.07);
   }
 
   /* Crystal Soft — supporting surfaces and compact cards. */
@@ -63,18 +63,18 @@
     --glass-saturation: 160%;
     --glass-contrast: 1.03;
     --glass-base: rgba(255, 255, 255, 0.025);
-    --glass-edge: rgba(255, 255, 255, 0.36);
-    --glass-top-glint: 0.10;
-    --glass-corner-glint: 0.07;
+    --glass-edge: rgba(255, 255, 255, 0.42);
+    --glass-top-glint: 0.30;
+    --glass-corner-glint: 0.18;
     --glass-tint: 0.08;
     --glass-shadow: 0.18;
-    --glass-inner-light: 0.22;
+    --glass-inner-light: 0.50;
     box-shadow:
       0 8px 24px rgba(2, 6, 18, 0.18),
-      inset 0 1px 0 rgba(255, 255, 255, 0.22),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.06),
-      inset 0 14px 22px -14px rgba(255, 255, 255, 0.08),
-      inset 0 -14px 22px -14px rgba(255, 255, 255, 0.04);
+      inset 0 1px 0 rgba(255, 255, 255, 0.50),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+      inset 0 14px 22px -14px rgba(255, 255, 255, 0.24),
+      inset 0 -14px 22px -14px rgba(255, 255, 255, 0.09);
   }
 
   /* Crystal Standard — default panels and tournament cards. */
@@ -83,12 +83,12 @@
     --glass-saturation: 175%;
     --glass-contrast: 1.05;
     --glass-base: rgba(255, 255, 255, 0.032);
-    --glass-edge: rgba(255, 255, 255, 0.46);
-    --glass-top-glint: 0.14;
-    --glass-corner-glint: 0.10;
+    --glass-edge: rgba(255, 255, 255, 0.55);
+    --glass-top-glint: 0.40;
+    --glass-corner-glint: 0.26;
     --glass-tint: 0.12;
     --glass-shadow: 0.26;
-    --glass-inner-light: 0.28;
+    --glass-inner-light: 0.62;
   }
 
   /* Crystal Hero — navigation, featured panels and important dialogs. */
@@ -97,21 +97,21 @@
     --glass-saturation: 190%;
     --glass-contrast: 1.08;
     --glass-base: rgba(255, 255, 255, 0.045);
-    --glass-edge: rgba(255, 255, 255, 0.54);
-    --glass-top-glint: 0.18;
-    --glass-corner-glint: 0.12;
+    --glass-edge: rgba(255, 255, 255, 0.65);
+    --glass-top-glint: 0.50;
+    --glass-corner-glint: 0.32;
     --glass-tint: 0.14;
     --glass-shadow: 0.32;
-    --glass-inner-light: 0.32;
+    --glass-inner-light: 0.70;
     box-shadow:
       0 18px 46px rgba(2, 6, 18, 0.30),
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.34),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.10),
-      inset 1px 0 0 rgba(255, 255, 255, 0.14),
-      inset -1px 0 0 rgba(255, 255, 255, 0.05),
-      inset 0 18px 26px -16px rgba(255, 255, 255, 0.12),
-      inset 0 -18px 26px -16px rgba(255, 255, 255, 0.06),
-      inset 18px 0 26px -18px rgba(255, 255, 255, 0.07);
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.70),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.22),
+      inset 1px 0 0 rgba(255, 255, 255, 0.26),
+      inset -1px 0 0 rgba(255, 255, 255, 0.10),
+      inset 0 18px 26px -16px rgba(255, 255, 255, 0.34),
+      inset 0 -18px 26px -16px rgba(255, 255, 255, 0.14),
+      inset 18px 0 26px -18px rgba(255, 255, 255, 0.16);
   }
 
   /* Primary actions: a crystal pill like the hero tile — translucent colour
@@ -121,8 +121,8 @@
     background-color: rgba(255, 255, 255, 0.06);
     background-image:
       linear-gradient(112deg,
-        rgba(255, 255, 255, 0.18) 0%,
-        rgba(255, 255, 255, 0.05) 20%,
+        rgba(255, 255, 255, 0.45) 0%,
+        rgba(255, 255, 255, 0.14) 20%,
         transparent 42%),
       radial-gradient(120% 160% at 100% 100%,
         hsl(var(--accent) / 0.35),
@@ -134,20 +134,20 @@
     backdrop-filter: blur(3px) saturate(190%) contrast(1.05);
     box-shadow:
       0 10px 28px hsl(var(--primary) / 0.22),
-      inset 0 1px 0 rgba(255, 255, 255, 0.30),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.09),
-      inset 0 12px 20px -12px rgba(255, 255, 255, 0.12),
-      inset 0 0 14px rgba(255, 255, 255, 0.05);
+      inset 0 1px 0 rgba(255, 255, 255, 0.65),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.20),
+      inset 0 12px 20px -12px rgba(255, 255, 255, 0.35),
+      inset 0 0 14px rgba(255, 255, 255, 0.10);
   }
 
   .crystal-btn:hover {
     border-color: rgba(255, 255, 255, 0.75);
     box-shadow:
       0 12px 32px hsl(var(--primary) / 0.28),
-      inset 0 1px 0 rgba(255, 255, 255, 0.38),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.11),
-      inset 0 12px 20px -12px rgba(255, 255, 255, 0.16),
-      inset 0 0 14px rgba(255, 255, 255, 0.07);
+      inset 0 1px 0 rgba(255, 255, 255, 0.75),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.24),
+      inset 0 12px 20px -12px rgba(255, 255, 255, 0.42),
+      inset 0 0 14px rgba(255, 255, 255, 0.14);
   }
 
   /* Small icon chips inside crystal cards: same rim, tinted centre. */
@@ -156,14 +156,14 @@
     background-color: rgba(255, 255, 255, 0.05);
     background-image:
       linear-gradient(145deg,
-        rgba(255, 255, 255, 0.12),
+        rgba(255, 255, 255, 0.28),
         transparent 55%),
       linear-gradient(145deg,
         hsl(var(--primary) / 0.16),
         hsl(var(--accent) / 0.10));
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.22),
-      inset 0 -8px 14px -10px rgba(255, 255, 255, 0.07);
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      inset 0 -8px 14px -10px rgba(255, 255, 255, 0.18);
   }
 
   /* Keep surfaces readable where backdrop-filter is unavailable. */
@@ -202,5 +202,22 @@
         box-shadow 220ms ease,
         backdrop-filter 220ms ease;
     }
+  }
+}
+
+/* Route-switch perf pause (AppShell adds .route-switching to <html> for one
+   transition): the incoming page moves under every fixed glass surface, so
+   each backdrop-filter — CSS blur/saturate and the SVG lens alike — would
+   repaint per frame. Drop it for ~300ms with a readable solid tint instead;
+   this also overrides the lens module's inline url() filter. */
+@layer components {
+  .route-switching .glass,
+  .route-switching .glass-soft,
+  .route-switching .glass-strong,
+  .route-switching .crystal-btn,
+  .route-switching .crystal-chip {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background-color: rgba(14, 22, 38, 0.78) !important;
   }
 }
