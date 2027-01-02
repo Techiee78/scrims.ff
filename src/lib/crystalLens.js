@@ -54,8 +54,8 @@ const pull = (dist, edge) => {
  * maximum shift equals maxShift px.
  */
 function displacementMap(w, h) {
-  const edge = Math.max(8, Math.min(w, h) * 0.24);
-  const maxShift = Math.min(26, Math.max(5, edge * 0.55));
+  const edge = Math.max(8, Math.min(w, h) * 0.18);
+  const maxShift = Math.min(16, Math.max(4, edge * 0.35));
   const canvas = document.createElement('canvas');
   canvas.width = w;
   canvas.height = h;
