@@ -204,3 +204,20 @@
     }
   }
 }
+
+/* Route-switch perf pause (AppShell adds .route-switching to <html> for one
+   transition): the incoming page moves under every fixed glass surface, so
+   each backdrop-filter — CSS blur/saturate and the SVG lens alike — would
+   repaint per frame. Drop it for ~300ms with a readable solid tint instead;
+   this also overrides the lens module's inline url() filter. */
+@layer components {
+  .route-switching .glass,
+  .route-switching .glass-soft,
+  .route-switching .glass-strong,
+  .route-switching .crystal-btn,
+  .route-switching .crystal-chip {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background-color: rgba(14, 22, 38, 0.78) !important;
+  }
+}
