@@ -56,7 +56,7 @@ export default function Home() {
           </p>
           <Link
             to="/tournaments"
-            className="crystal-btn mt-5 inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold text-white transition-transform active:scale-[0.98]"
+            className="crystal-btn lens mt-5 inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold text-white transition-transform active:scale-[0.98]"
           >
             Explore tournaments <ArrowRight className="h-4 w-4" />
           </Link>
@@ -64,11 +64,11 @@ export default function Home() {
       </GlassHero>
 
       <section className="grid grid-cols-2 gap-3">
-        <Link to="/my-matches" className="glass-soft flex items-center gap-3 rounded-[22px] p-3.5 transition-transform active:scale-[0.98]">
+        <Link to="/my-matches" className="glass-soft lens flex items-center gap-3 rounded-[22px] p-3.5 transition-transform active:scale-[0.98]">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl crystal-chip text-primary"><Swords className="h-5 w-5" /></span>
           <span className="min-w-0"><span className="block text-xs text-muted-foreground">Your bookings</span><span className="font-display text-lg font-semibold">{registrations.length} matches</span></span>
         </Link>
-        <Link to="/wallet" className="glass-soft flex items-center gap-3 rounded-[22px] p-3.5 transition-transform active:scale-[0.98]">
+        <Link to="/wallet" className="glass-soft lens flex items-center gap-3 rounded-[22px] p-3.5 transition-transform active:scale-[0.98]">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl crystal-chip text-accent"><Coins className="h-5 w-5" /></span>
           <span className="min-w-0"><span className="block text-xs text-muted-foreground">Your coins</span><span className="font-display text-lg font-semibold">Open wallet</span></span>
         </Link>
@@ -101,7 +101,7 @@ export default function Home() {
         )}
       </section>
 
-      <section className="glass-soft flex items-center gap-3 rounded-[24px] p-4">
+      <section className="glass-soft lens flex items-center gap-3 rounded-[24px] p-4">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl crystal-chip text-primary"><Users className="h-5 w-5" /></span>
         <div className="min-w-0 flex-1">
           <p className="font-display text-sm font-semibold">Your next win starts here</p>
